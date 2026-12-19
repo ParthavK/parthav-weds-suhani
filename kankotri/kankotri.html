@@ -144,29 +144,19 @@
 </div>
 
 <script>
-  // One template, two cards: ?side=var (groom's family) or ?side=kanya (bride's family).
+  // Groom's side card: the Kansagara family inviting. The bride's side card lives in the suhani-weds-parthav repo.
   // Each card invites two people (the addressee and spouse), not the whole family.
   const GROOM = { rel: 'વર', title: 'ચિ.', name: 'પાર્થવ', en: 'Parthav',
     parents: 'સુપુત્ર: અ.સૌ. એકતાબેન તથા<br>શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા', place: 'અમદાવાદ · મૂળ વતન: દેવડા' };
   const BRIDE = { rel: 'કન્યા', title: 'ચિ. સૌ. કાં.', name: 'સુહાની', en: 'Suhani',
     parents: 'સુપુત્રી: અ.સૌ. નયનાબેન તથા<br>શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', place: 'સુરત · મૂળ વતન: સિદસર' };
-  const SIDES = {
-    var: {
-      first: GROOM, second: BRIDE,
-      couple: `અમારા સુપુત્ર <b>ચિ. પાર્થવ</b>ના શુભ લગ્ન<br>
-               અ.સૌ. નયનાબેન તથા શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા (સુરત)ની સુપુત્રી <b>ચિ. સૌ. કાં. સુહાની</b> સાથે`,
-      host: ['અ.સૌ. એકતાબેન તથા', 'શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા', 'અમદાવાદ'],
-      family: ['કણસાગરા પરિવાર', 'મૂળ વતન: દેવડા'],
-    },
-    kanya: {
-      first: BRIDE, second: GROOM,
-      couple: `અમારી સુપુત્રી <b>ચિ. સૌ. કાં. સુહાની</b>ના શુભ લગ્ન<br>
-               અ.સૌ. એકતાબેન તથા શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા (અમદાવાદ)ના સુપુત્ર <b>ચિ. પાર્થવ</b> સાથે`,
-      host: ['અ.સૌ. નયનાબેન તથા', 'શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા', 'સુરત'],
-      family: ['મકવાણા પરિવાર', 'મૂળ વતન: સિદસર'],
-    },
+  const side = {
+    first: GROOM, second: BRIDE,
+    couple: `અમારા સુપુત્ર <b>ચિ. પાર્થવ</b>ના શુભ લગ્ન<br>
+             અ.સૌ. નયનાબેન તથા શ્રી શૈલેષભાઈ મગનભાઈ મકવાણા (સુરત)ની સુપુત્રી <b>ચિ. સૌ. કાં. સુહાની</b> સાથે`,
+    host: ['અ.સૌ. એકતાબેન તથા', 'શ્રી શૈલેષભાઈ કેશવજીભાઈ કણસાગરા', 'અમદાવાદ'],
+    family: ['કણસાગરા પરિવાર', 'મૂળ વતન: દેવડા'],
   };
-  const side = SIDES[new URLSearchParams(location.search).get('side')] || SIDES.var;
   document.getElementById('body').innerHTML =
     `પરમ કૃપાળુ <b>શ્રીનાથજી બાવા</b> તથા કુળદેવી <b>શ્રી ઉમિયા માતાજી</b>ની અસીમ કૃપાથી<br>
      ${side.couple}<br>

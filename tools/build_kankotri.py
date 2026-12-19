@@ -1,4 +1,4 @@
-"""Render kankotri/kankotri.html to A5 PDFs (and PNG previews), one per side, with headless Chrome or Edge.
+"""Render kankotri/kankotri.html (groom's side) to an A5 PDF and a PNG preview with headless Chrome or Edge.
 
     python tools/build_kankotri.py
 
@@ -12,8 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "kankotri" / "kankotri.html"
 OUT = ROOT / "kankotri"
-# ?side= value -> output file name (name order shows the side: groom first = groom side)
-SIDES = {"var": "Parthav-weds-Suhani-Kankotri", "kanya": "Suhani-weds-Parthav-Kankotri"}
+NAME = "Parthav-weds-Suhani-Kankotri"
 
 CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -30,21 +29,20 @@ def find_browser():
     sys.exit("Chrome/Edge not found: add its path to CANDIDATES.")
 
 
-def run(browser, side, *args):
+def run(browser, *args):
     base = [browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",
             "--allow-file-access-from-files", "--virtual-time-budget=15000"]
-    subprocess.run(base + list(args) + [f"{SRC.as_uri()}?side={side}"], check=True,
+    subprocess.run(base + list(args) + [SRC.as_uri()], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def main():
     browser = find_browser()
-    for side, name in SIDES.items():
-        pdf, png = OUT / f"{name}.pdf", OUT / f"{name}.png"
-        run(browser, side, f"--print-to-pdf={pdf}", "--no-pdf-header-footer")
-        # A5 at 96 dpi is 559 x 794 px; scale 2 for a sharp WhatsApp-friendly image.
-        run(browser, side, f"--screenshot={png}", "--window-size=559,794", "--force-device-scale-factor=2")
-        print(f"Wrote {pdf.relative_to(ROOT)} and {png.relative_to(ROOT)}")
+    pdf, png = OUT / f"{NAME}.pdf", OUT / f"{NAME}.png"
+    run(browser, f"--print-to-pdf={pdf}", "--no-pdf-header-footer")
+    # A5 at 96 dpi is 559 x 794 px; scale 2 for a sharp WhatsApp-friendly image.
+    run(browser, f"--screenshot={png}", "--window-size=559,794", "--force-device-scale-factor=2")
+    print(f"Wrote {pdf.relative_to(ROOT)} and {png.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
